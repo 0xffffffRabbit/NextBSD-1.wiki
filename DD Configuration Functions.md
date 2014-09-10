@@ -54,4 +54,4 @@
 
 `void ifdi_led_func(if_shared_ctx_t sctx, int onoff)`
 
-`int		em_if_sysctl_int_delay(if_shared_ctx_t sctx, if_int_delay_info_t iidi)`
+`int		ifdi_sysctl_int_delay(if_shared_ctx_t sctx, if_int_delay_info_t iidi)`
