@@ -38,6 +38,8 @@
 
 `void	ifdi_promisc_disable(if_shared_ctx_t sctx, int )`
 
+###Optional functions:
+
 `void	ifdi_vlan_register(if_shared_ctx_t sctx, uint16_t vtag)`
 
 `void	ifdi_vlan_unregister(if_shared_ctx_t sctx, uint16_t vtag)`
@@ -47,3 +49,7 @@
 `int	ifdi_rxq_setup(if_shared_ctx_t sctx, int qid)`
 
 `void ifdi_watchdog_reset(if_shared_ctx_t sctx)`
+
+`void ifdi_led_func(if_shared_ctx_t sctx, int onoff)`
+
+`int		em_if_sysctl_int_delay(if_shared_ctx_t sctx, if_int_delay_info_t iidi)`
