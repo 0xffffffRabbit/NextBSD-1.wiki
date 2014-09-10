@@ -34,16 +34,16 @@
 
 `void ifdi_timer(if_shared_ctx_t sctx)`
 
-void	em_if_promisc_config(if_shared_ctx_t, int)
+`void	ifdi_promisc_config(if_shared_ctx_t sctx, int)`
 
-void	em_if_promisc_disable(if_shared_ctx_t, int)
+`void	ifdi_promisc_disable(if_shared_ctx_t sctx, int )`
 
-void	em_if_vlan_register(if_shared_ctx_t, u16)
+`void	ifdi_vlan_register(if_shared_ctx_t sctx, uint16_t vtag)`
 
-void	em_if_vlan_unregister(if_shared_ctx_t, u16)
+`void	ifdi_vlan_unregister(if_shared_ctx_t sctx, uint16_t vtag)`
 
-int	em_if_txq_setup(if_shared_ctx_t, int)
+`int	ifdi_txq_setup(if_shared_ctx_t sctx, int qid)`
 
-int	em_if_txq_setup(if_shared_ctx_t, int)
+`int	ifdi_rxq_setup(if_shared_ctx_t sctx, int qid)`
 
-void em_if_watchdog_reset(if_shared_ctx_t)
+`void ifdi_watchdog_reset(if_shared_ctx_t sctx)`
