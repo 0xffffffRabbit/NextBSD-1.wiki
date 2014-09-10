@@ -1,3 +1,5 @@
+##Device Dependent Configuration Functions
+
 `int ifdi_detach(if_shared_ctx_t sctx)`
 
 `int ifdi_suspend(if_shared_ctx_t sctx)`
