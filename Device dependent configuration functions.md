@@ -32,13 +32,13 @@
 
 `int  ifdi_media_change(if_shared_ctx_t sctx)`
 
-`void ifdi_timer(if_shared_ctx_t sctx)`
-
 `void	ifdi_promisc_config(if_shared_ctx_t sctx, int)`
 
 `void	ifdi_promisc_disable(if_shared_ctx_t sctx, int )`
 
 ###Optional functions:
+
+`void ifdi_timer(if_shared_ctx_t sctx)`
 
 `void	ifdi_vlan_register(if_shared_ctx_t sctx, uint16_t vtag)`
 
