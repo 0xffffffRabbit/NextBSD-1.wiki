@@ -1,0 +1,23 @@
+`int (*isc_txd_encap) (if_shared_ctx_t sctx, int qid, if_pkt_info_t pi)`
+
+Transmit the packet described by _pi_ on queue number _qid_.
+
+`void (*isc_txd_flush) (if_shared_ctx_t sctx, int qid, int pidx)`
+
+Update the hardware producer index to _pidx_ in queue number _qid_ to - otherwise referred to as poking the doorbell register.
+
+`int (*isc_rxd_is_new) (if_shared_ctx_t sctx, int qid, int cidx)`
+
+Return TRUE  if _cidx_ in queue number _qid_ contains new data.
+
+`int (*isc_rxd_pkt_get) (if_shared_ctx_t sctx, int qid, int cidx, if_rxd_info_t ri)`
+
+Return hardware specific information about the buffer at _cidx_ on queue number _qid_ in _ri_.
+
+`void (*isc_rxd_refill) (if_shared_ctx_t sctx, int qid, int pidx, uint64_t paddr)`
+
+Install new buffer with the physical address _paddr_ in to index _pidx_ on queue number _qid_.
+
+`void (*isc_rxd_flush) (if_shared_ctx_t sctx, int qid, int pidx)`
+
+Update the producer pointer on queue number _qid_ to _pidx_ to reflect the presence of new buffers.
