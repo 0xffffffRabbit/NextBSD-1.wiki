@@ -20,7 +20,7 @@
 
 `void	ifdi_multi_set(if_shared_ctx_t sctx)`
 
-`int	ifdi_queues_alloc(if_shared_ctx_t sctx)
+`int	ifdi_queues_alloc(if_shared_ctx_t sctx)`
 
 `void	ifdi_update_link_status(if_shared_ctx_t sctx)`
 
