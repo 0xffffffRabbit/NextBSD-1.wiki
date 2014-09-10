@@ -49,7 +49,15 @@ Tell iflib to initialize the led device. The led func must be provided by the dr
 
 Serialized reset of the running driver. 
 
-`void iflib_legacy_intr_deferred(if_shared_ctx_t sctx)`
+`void iflib_tx_intr_deferred(if_shared_ctx_t sctx, int txqid)`
+
+Free transmitted buffers and transmit any enqueued packets on queue _txqid_.
+Only needed for legacy fast irq handlers.
+
+`void iflib_rx_intr_deferred(if_shared_ctx_t sctx, int rxqid)`
+
+Process received packets and refill receive queue _rxqid_. 
+Only needed for legacy drivers with a single interrupt.
 
 `void iflib_link_intr_deferred(if_shared_ctx_t sctx)`
 
