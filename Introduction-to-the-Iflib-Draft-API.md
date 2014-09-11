@@ -6,7 +6,7 @@ There are, in effect, three parts to the iflib interface:
 - [The device independent (DI) logic in iflib provided to manage device indpendent state for the driver](https://github.com/kmacy/freebsd-net-hyg/wiki/DI-Functions)
 
 
-In order that the device driver can be treated as a subclass of the if_shared_context a shared 
+In order that the device driver can be treated as a subclass of the [if_shared_context](https://github.com/kmacy/freebsd-net-hyg/blob/projects/network_hygiene/sys/net/iflib.h#L100) a shared 
 context has to be included in the driver's softc as the first element. The 6 function pointers in
 the shared context define transmit and receive and should be initialized in the driver's attach 
 function. Iflib manages the driver's state so the driver only registers its own probe and attach 
