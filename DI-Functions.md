@@ -56,7 +56,7 @@ make use of the DI layer. (in other words it calls the DI layer explicitly)
 `int iflib_irq_alloc_generic(if_shared_ctx_t ctx, if_irq_t irq, int rid,
 	intr_type_t type, driver_filter_t *filter, int qid, char *name)`
 
-Allocate an interrupt of type _type_ [IFLIB_INTR_TX, IFLIB_INTR_RX, IFLIB_INTR_LINK] (making transparent use of the DI layer for tx and rx). Note that drivers with dedicated tx interrupts are expected to install
+Allocate an interrupt of type _type_ \[IFLIB_INTR_TX, IFLIB_INTR_RX, IFLIB_INTR_LINK\] (making transparent use of the DI layer for tx and rx). Note that drivers with dedicated tx interrupts are expected to install
 a filter that simply calculates the number of descriptors that are now available (credits).
 
 `int iflib_legacy_setup(if_shared_ctx_t sctx, driver_filter_t filter, int *rid)`
