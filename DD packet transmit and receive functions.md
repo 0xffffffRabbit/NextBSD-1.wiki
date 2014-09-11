@@ -2,7 +2,7 @@
 
 `int (*isc_txd_encap) (if_shared_ctx_t sctx, int qid, if_pkt_info_t pi)`
 
-Transmit the packet described by _pi_ on queue number _qid_.
+Transmit the packet described by [_pi_](https://github.com/kmacy/freebsd-net-hyg/blob/projects/network_hygiene/sys/net/iflib.h#L62) on queue number _qid_.
 
 `void (*isc_txd_flush) (if_shared_ctx_t sctx, int qid, int pidx)`
 
