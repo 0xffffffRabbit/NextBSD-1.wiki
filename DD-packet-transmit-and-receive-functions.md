@@ -14,7 +14,7 @@ Return TRUE  if _cidx_ in queue number _qid_ contains new data.
 
 `int (*isc_rxd_pkt_get) (if_shared_ctx_t sctx, int qid, int cidx, if_rxd_info_t ri)`
 
-Return hardware specific information about the buffer at _cidx_ on queue number _qid_ in _ri_.
+Return hardware specific information about the buffer at _cidx_ on queue number _qid_ in [_ri_](https://github.com/kmacy/freebsd-net-hyg/blob/projects/network_hygiene/sys/net/iflib.h#L51).
 
 `void (*isc_rxd_refill) (if_shared_ctx_t sctx, int qid, int pidx, uint64_t paddr)`
 
