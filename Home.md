@@ -13,7 +13,7 @@
 
 
 **Current goal:**
-- Eliminate contention between user threads and ithreads on so_rcv.
+- [Eliminate contention between user threads and ithreads on so_rcv.](https://github.com/kmacy/freebsd-net-hyg/wiki/Lazy-Receiver-Processing)
 
 
 **Future goals:**
