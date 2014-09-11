@@ -4,7 +4,7 @@ There are, in effect, three parts to the iflib interface:
    - Critical path packet transmit and receive exported through function pointers in the if_shared_context
    - Slower configuration functions that use the kobj interface in the if_shared_context.
 
-- The device independent (DI) logic in iflib provided to manage device independent state for the driver
+- [The device independent (DI) logic in iflib provided to manage device indpendent state for the driver](https://github.com/kmacy/freebsd-net-hyg/wiki/DI-Functions)
 
 
 In order that the device driver can be treated as a subclass of the if_shared_context a shared 
