@@ -5,7 +5,8 @@
 
 ### Completed:
 - Cache rtentry and llentry in the inpcb for TCP connections.
-- Draft rewrite of [em driver] (https://github.com/kmacy/freebsd-net-hyg/blob/projects/network_hygiene/sys/dev/net/intel/e1000/if_em.c) interfacing to [iflib](https://github.com/kmacy/freebsd-net-hyg/wiki/Introduction-to-the-Iflib-Draft-API).
+- Draft rewrite of [em driver] (https://github.com/kmacy/freebsd-net-hyg/blob/projects/network_hygiene/sys/dev/net/intel/e1000/if_em.c) interfacing to [iflib](https://github.com/kmacy/freebsd-net-hyg/wiki/Introduction-to-the-Iflib-Draft-API) 
+\(A 2000 LOC reduction in length - 3970 vs 5990\).
 
 
 
