@@ -11,7 +11,3 @@ My current aim is to give vendors an (optional) cleaner simpler interface to the
 - Move queue setup and allocation and much of the common busdma manipulation out of the drivers in to the shared layer.
 
 - creating a layer for generating a shared sysctl tree layout that can be parsed by ifconfig or an ethtool like program to read statistics or modify common driver settings that lie outside the standard options of ifnet ioctls.
-
-Other longer term goals:
-- Stagger mbuf clusters so that packet headers don't all hash to the same cache lines.
-- Fix excessive callout manipulation in TCP.
