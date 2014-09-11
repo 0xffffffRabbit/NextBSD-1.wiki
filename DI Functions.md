@@ -2,9 +2,15 @@
 
 `int iflib_device_detach(device_t dev)`
 
+Drivers should use this function for the parent bus' device_detach.
+
 `int iflib_device_suspend(device_t dev)`
 
+Drivers should use this function for the parent bus' device_suspend.
+
 `int iflib_device_resume(device_t dev)`
+
+Drivers should use this function for the parent bus' device_resume.
 
 `int iflib_register(device_t dev, driver_t *driver, uint8_t addr[ETH_ADDR_LEN])`
 
@@ -17,11 +23,19 @@ Allocate the hardware transmit and receive queues of sizes _txq_size_ and _rxq_s
 
 `int iflib_tx_structures_setup(if_shared_ctx_t sctx)`
 
+Tell DI layer to set up its tx structures.
+
 `void iflib_tx_structures_free(if_shared_ctx_t sctx)`
+
+Tell DI layer to free its tx structures.
 
 `int iflib_rx_structures_setup(if_shared_ctx_t sctx)`
 
+Tell DI layer to set up its rx structures.
+
 `void iflib_rx_structures_free(if_shared_ctx_t sctx)`
+
+Tell DI layer to free its rx structures.
 
 `void iflib_txq_addr_get(if_shared_ctx_t, int idx, uint64_t addrs[2])`
 
@@ -36,8 +50,14 @@ _addrs[0]_ is the virtual address and _addrs[1]_ is the physical address.
 `int iflib_irq_alloc(if_shared_ctx_t sctx, if_irq_t irq_info, int rid, driver_filter_t filter, 
 driver_intr_t handler, void *arg, char *name)`
 
+For legacy interrupt use. Allocate an interrupt and install a handler that doesn't transparently 
+make use of the DI layer. (in other words it calls the DI layer explicitly)
+
 `int iflib_irq_alloc_generic(if_shared_ctx_t ctx, if_irq_t irq, int rid,
 	intr_type_t type, driver_filter_t *filter, int qid, char *name)`
+
+Allocate an interrupt of type _type_ [IFLIB_INTR_TX, IFLIB_INTR_RX, IFLIB_INTR_LINK] (making transparent use of the DI layer for tx and rx). Note that drivers with dedicated tx interrupts are expected to install
+a filter that simply calculates the number of descriptors that are now available (credits).
 
 `int iflib_legacy_setup(if_shared_ctx_t sctx, driver_filter_t filter, int *rid)`
 
