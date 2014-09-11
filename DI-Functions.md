@@ -39,7 +39,9 @@ driver_intr_t handler, void *arg, char *name)`
 `int iflib_irq_alloc_generic(if_shared_ctx_t ctx, if_irq_t irq, int rid,
 	intr_type_t type, driver_filter_t *filter, int qid, char *name)`
 
-`int iflib_legacy_setup(if_shared_ctx_t, driver_filter_t, int *)`
+`int iflib_legacy_setup(if_shared_ctx_t sctx, driver_filter_t filter, int *rid)`
+
+Tell the DI layer to initialize for legacy (non-MSIX) interrupt handling.
 
 `void iflib_led_create(if_shared_ctx_t sctx)`
 
@@ -61,7 +63,11 @@ Only needed for legacy drivers with a single interrupt.
 
 `void iflib_link_intr_deferred(if_shared_ctx_t sctx)`
 
+Tell the DI layer to handle a link interrupt.
+
 `void iflib_link_state_change(if_shared_ctx_t sctx, uint64_t baudrate, int linkstate)`
+
+Notify the DI layer that the link state has changed.
 
 `int iflib_tx_cidx_get(if_shared_ctx_t sctx, int idx)`
 
