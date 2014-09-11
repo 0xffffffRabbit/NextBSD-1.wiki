@@ -12,9 +12,10 @@
 
 
 
+**Current goal:**
+- Eliminate contention between user threads and ithreads on so_rcv.
 
 
 **Future goals:**
 - Stagger mbuf clusters so that packet headers don't all hash to the same cache lines.
-- Eliminate contention between user threads and ithreads on so_rcv.
 - Fix excessive callout manipulation in TCP.
