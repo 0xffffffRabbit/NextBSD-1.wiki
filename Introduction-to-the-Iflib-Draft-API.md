@@ -15,6 +15,10 @@ functions to shared context for iflib to use.
 
 
 ###Next Steps:
+- Evaluate for compatibility with Chelsio, Broadcom, newer Intel, and Mellanox.
+- Common framework for configuring parameters such as ring counts, queue depths, interrupt moderation
+(and offload?)
+- Re-visit the mbuf abstraction.
 
 - Taskqueue groups should support a cpuset mask
 - Should be able to reassign queues to different taskqueue threads and simultaneously reassigning the corresponding interrupts
