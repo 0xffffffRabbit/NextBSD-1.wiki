@@ -21,21 +21,13 @@ and registering the hardware address with the system.
 
 Allocate the hardware transmit and receive queues of sizes _txq_size_ and _rxq_size_.
 
-`int iflib_tx_structures_setup(if_shared_ctx_t sctx)`
+`void iflib_txrx_structures_free(if_shared_ctx_t sctx)`
 
-Tell DI layer to set up its tx structures.
+Tell DI layer to free its transmit and receive structures.
 
-`void iflib_tx_structures_free(if_shared_ctx_t sctx)`
+`int iflib_txrx_structures_setup(if_shared_ctx_t sctx)`
 
-Tell DI layer to free its tx structures.
-
-`int iflib_rx_structures_setup(if_shared_ctx_t sctx)`
-
-Tell DI layer to set up its rx structures.
-
-`void iflib_rx_structures_free(if_shared_ctx_t sctx)`
-
-Tell DI layer to free its rx structures.
+Tell DI layer to set up its transmit and receive structures.
 
 `void iflib_txq_addr_get(if_shared_ctx_t, int idx, uint64_t addrs[2])`
 
