@@ -2,10 +2,6 @@
 
 `int ifdi_detach(if_shared_ctx_t sctx)`
 
-`int ifdi_suspend(if_shared_ctx_t sctx)`
-
-`int ifdi_resume(if_shared_ctx_t sctx)`
-
 `void ifdi_init(if_shared_ctx_t sctx)`
 
 `void ifdi_stop(if_shared_ctx_t sctx)`
@@ -13,12 +9,6 @@
 `void ifdi_intr_enable(if_shared_ctx_t sctx)`
 
 `void ifdi_intr_disable(if_shared_ctx_t sctx)`
-
-`void ifdi_tx_intr_enable(if_shared_ctx_t sctx, int qid)`
-
-`void ifdi_rx_intr_enable(if_shared_ctx_t sctx, int qid)`
-
-`void ifdi_link_intr_enable(if_shared_ctx_t sctx, int qid)`
 
 `void	ifdi_multi_set(if_shared_ctx_t sctx)`
 
@@ -28,19 +18,27 @@
 
 `int  ifdi_mtu_set(if_shared_ctx_t sctx, uint32_t mtu)`
 
-`void ifdi_media_set(if_shared_ctx_t sctx)`
-
 `void ifdi_media_status(if_shared_ctx_t sctx, struct ifmediareq *ifr)`
 
 `int  ifdi_media_change(if_shared_ctx_t sctx)`
 
 `void	ifdi_promisc_config(if_shared_ctx_t sctx, int)`
 
-`void	ifdi_promisc_disable(if_shared_ctx_t sctx, int )`
-
 ###Optional functions:
 
+`int ifdi_suspend(if_shared_ctx_t sctx)`
+
+`int ifdi_resume(if_shared_ctx_t sctx)`
+
+`void ifdi_tx_intr_enable(if_shared_ctx_t sctx, int qid)`
+
+`void ifdi_rx_intr_enable(if_shared_ctx_t sctx, int qid)`
+
+`void ifdi_link_intr_enable(if_shared_ctx_t sctx, int qid)`
+
 `void ifdi_timer(if_shared_ctx_t sctx)`
+
+`void ifdi_media_set(if_shared_ctx_t sctx)`
 
 `void	ifdi_vlan_register(if_shared_ctx_t sctx, uint16_t vtag)`
 
