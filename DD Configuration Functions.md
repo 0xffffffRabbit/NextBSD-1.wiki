@@ -24,6 +24,10 @@
 
 `void	ifdi_promisc_config(if_shared_ctx_t sctx, int)`
 
+`void ifdi_tx_structures_free(if_shared_ctx_t sctx)`
+
+`void ifdi_rx_structures_free(if_shared_ctx_t sctx)`
+
 ###Optional functions:
 
 `int ifdi_suspend(if_shared_ctx_t sctx)`
@@ -53,3 +57,5 @@
 `void ifdi_led_func(if_shared_ctx_t sctx, int onoff)`
 
 `int		ifdi_sysctl_int_delay(if_shared_ctx_t sctx, if_int_delay_info_t iidi)`
+
+`int ifdi_i2c_req(if_shared_ctx_t sctx, struct ifi2creq *req)`
