@@ -34,8 +34,6 @@
 
 `int ifdi_resume(if_shared_ctx_t sctx)`
 
-`void ifdi_tx_intr_enable(if_shared_ctx_t sctx, int qid)`
-
 `void ifdi_rx_intr_enable(if_shared_ctx_t sctx, int qid)`
 
 `void ifdi_link_intr_enable(if_shared_ctx_t sctx, int qid)`
