@@ -16,13 +16,13 @@
 
 `int  ifdi_mtu_set(if_shared_ctx_t sctx, uint32_t mtu)`
 
-`int	ifdi_queues_alloc(if_shared_ctx_t sctx)`
-
 `void	ifdi_update_link_status(if_shared_ctx_t sctx)`
 
 `void ifdi_media_status(if_shared_ctx_t sctx, struct ifmediareq *ifr)`
 
 `int  ifdi_media_change(if_shared_ctx_t sctx)`
+
+`int	ifdi_queues_alloc(if_shared_ctx_t sctx)`
 
 `void ifdi_tx_structures_free(if_shared_ctx_t sctx)`
 
