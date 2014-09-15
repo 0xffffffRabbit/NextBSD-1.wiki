@@ -6,24 +6,24 @@ Transmit the packet described by [_pi_](https://github.com/kmacy/freebsd-net-hyg
 
 `void (*isc_txd_flush) (if_shared_ctx_t sctx, uint32_t qid, uint32 pidx)`
 
-Update the hardware producer index to _pidx_ in queue number _qid_ to - otherwise referred to as poking the doorbell register.
+Update the hardware producer index to _pidx_ in queue number _qid_. This is often referred to as poking the doorbell register.
 
 `int (*isc_txd_credits_update) (if_shared_ctx_t sctx, uint32_t qid, uint32_t credits)`
 
 Optional. For use by hardware that does not have explicit notification of tx completions. Notify iflib
 that _credits_ more descriptors have completed.
 
-`int (*isc_rxd_is_new) (if_shared_ctx_t sctx, uint32_t qid, uint32_t cidx)`
+`int (*isc_rxd_available) (if_shared_ctx_t sctx, uint32_t qid, uint32_t cidx)`
 
-Return TRUE  if _cidx_ in queue number _qid_ contains new data.
+Return the number of new descriptors containing new data in _qid_ starting with _cidx_.
 
 `int (*isc_rxd_pkt_get) (if_shared_ctx_t sctx, uint32_t qid, uint32_t cidx, if_rxd_info_t ri)`
 
 Return hardware specific information about the buffer at _cidx_ on queue number _qid_ in [_ri_](https://github.com/kmacy/freebsd-net-hyg/blob/projects/network_hygiene/sys/net/iflib.h#L51).
 
-`void (*isc_rxd_refill) (if_shared_ctx_t sctx, uint32_t qid, uint32_t pidx, uint64_t paddr)`
+`void (*isc_rxd_refill) (if_shared_ctx_t sctx, uint32_t qid, uint32_t pidx, uint64_t *paddrs, uint32_t count)`
 
-Install new buffer with the physical address _paddr_ in to index _pidx_ on queue number _qid_.
+Install count new buffers with the physical address in _paddrs_ starting at _pidx_ on queue number _qid_.
 
 `void (*isc_rxd_flush) (if_shared_ctx_t sctx, uint32_t qid, uint32_t pidx)`
 
