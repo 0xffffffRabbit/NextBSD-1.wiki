@@ -13,18 +13,18 @@ Update the hardware producer index to _pidx_ in queue number _qid_. This is ofte
 Optional. For use by hardware that does not have explicit notification of tx completions. Notify iflib
 that _credits_ more descriptors have completed.
 
-`int (*isc_rxd_available) (if_shared_ctx_t sctx, uint32_t qid, uint32_t cidx)`
+`int (*isc_rxd_available) (if_shared_ctx_t sctx, uint16_t qsid, uint32_t cidx)`
 
-Return the number of new descriptors containing new data in _qid_ starting with _cidx_.
+Return the number of new descriptors containing new data in queue set _qsid_ starting with _cidx_.
 
-`int (*isc_rxd_pkt_get) (if_shared_ctx_t sctx, uint32_t qid, uint32_t cidx, if_rxd_info_t ri)`
+`int (*isc_rxd_pkt_get) (if_shared_ctx_t sctx, uint16_t qsid, uint8_t flid, uint32_t cidx, if_rxd_info_t ri)`
 
-Return hardware specific information about the buffer at _cidx_ on queue number _qid_ in [_ri_](https://github.com/kmacy/freebsd-net-hyg/blob/projects/network_hygiene/sys/net/iflib.h#L51).
+Return hardware specific information about the buffer at _cidx_ from free list _flid_ in queue set _qsid_ in [_ri_](https://github.com/kmacy/freebsd-net-hyg/blob/projects/network_hygiene/sys/net/iflib.h#L51).
 
-`void (*isc_rxd_refill) (if_shared_ctx_t sctx, uint32_t qid, uint32_t pidx, uint64_t *paddrs, uint32_t count)`
+`void (*isc_rxd_refill) (if_shared_ctx_t sctx, uint16_t qsid, uint8_t flid, uint32_t pidx, uint64_t *paddrs, uint16_t count)`
 
-Install count new buffers with the physical address in _paddrs_ starting at _pidx_ on queue number _qid_.
+Install count new buffers with the physical address in _paddrs_ starting at _pidx_ on free list _flid_ on queue set number _qsid_.
 
-`void (*isc_rxd_flush) (if_shared_ctx_t sctx, uint32_t qid, uint32_t pidx)`
+`void (*isc_rxd_flush) (if_shared_ctx_t sctx, uint16_t qsid, uint8_t flid, uint32_t pidx)`
 
-Update the producer pointer on queue number _qid_ to _pidx_ to reflect the presence of new buffers.
+Update the producer pointer on free list _flid_ in queue set number _qid_ to _pidx_ to reflect the presence of new buffers.
