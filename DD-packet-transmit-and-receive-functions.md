@@ -1,14 +1,14 @@
 ##Device Dependent Packet Transmit and Receive Functions
 
-`int (*isc_txd_encap) (if_shared_ctx_t sctx, uint32_t qid, if_pkt_info_t pi)`
+`int (*isc_txd_encap) (if_shared_ctx_t sctx, uint16_t qid, if_pkt_info_t pi)`
 
 Transmit the packet described by [_pi_](https://github.com/kmacy/freebsd-net-hyg/blob/projects/network_hygiene/sys/net/iflib.h#L62) on queue number _qid_.
 
-`void (*isc_txd_flush) (if_shared_ctx_t sctx, uint32_t qid, uint32 pidx)`
+`void (*isc_txd_flush) (if_shared_ctx_t sctx, uint16_t qid, uint32_t _pidx_or_credits_)`
 
-Update the hardware producer index to _pidx_ in queue number _qid_. This is often referred to as poking the doorbell register.
+Update the hardware producer index or increment the descriptors used to _pidx_or_credits_ in queue number _qid_. This is often referred to as poking the doorbell register.
 
-`int (*isc_txd_credits_update) (if_shared_ctx_t sctx, uint32_t qid, uint32_t credits)`
+`int (*isc_txd_credits_update) (if_shared_ctx_t sctx, uint16_t qid, uint32_t credits)`
 
 Optional. For use by hardware that does not have explicit notification of tx completions. Notify iflib
 that _credits_ more descriptors have completed.
