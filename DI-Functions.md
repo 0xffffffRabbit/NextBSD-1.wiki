@@ -17,27 +17,17 @@ Drivers should use this function for the parent bus' device_resume.
 Register the driver with iflib, initializing the shared context with the functions from _driver_ 
 and registering the hardware address with the system.
 
-`int iflib_queues_alloc(if_shared_ctx_t ctx, int txq_size, int rxq_size)`
+`int iflib_queues_alloc(if_shared_ctx_t ctx, uint32_t *sizes, uint8_t nqs)`
 
-Allocate the hardware transmit and receive queues of sizes _txq_size_ and _rxq_size_.
+Allocate _nqs_ hardware queues per qset where the sizes are specified by _sizes_.
 
-`void iflib_txrx_structures_free(if_shared_ctx_t sctx)`
-
-Tell DI layer to free its transmit and receive structures.
-
-`int iflib_txrx_structures_setup(if_shared_ctx_t sctx)`
+`int iflib_qset_structures_setup(if_shared_ctx_t sctx)`
 
 Tell DI layer to set up its transmit and receive structures.
 
-`void iflib_txq_addr_get(if_shared_ctx_t, int idx, uint64_t addrs[2])`
+`void iflib_qset_addr_get(if_shared_ctx_t, uint16_t qsidx, caddr_t *vaddrs, uint64_t *paddrs, int count)`
 
-Get the virtual and physical address of hardware transmit queue _idx_. 
-_addrs[0]_ is the virtual address and _addrs[1]_ is the physical address.
-
-`void iflib_rxq_addr_get(if_shared_ctx_t, int idx, uint64_t addrs[2])`
-
-Get the virtual and physical address of hardware receive queue _idx_. 
-_addrs[0]_ is the virtual address and _addrs[1]_ is the physical address.
+Get the virtual and physical addresses of hardware queues for queue set _qsidx_. 
 
 `int iflib_irq_alloc(if_shared_ctx_t sctx, if_irq_t irq_info, int rid, driver_filter_t filter, 
 driver_intr_t handler, void *arg, char *name)`
