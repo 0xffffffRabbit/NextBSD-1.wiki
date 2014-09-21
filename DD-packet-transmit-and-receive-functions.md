@@ -21,9 +21,9 @@ Return the number of new descriptors containing new data in queue set _qsid_ sta
 
 Return hardware specific information about the buffer at _cidx_ from free list _flid_ in queue set _qsid_ in [_ri_](https://github.com/kmacy/freebsd-net-hyg/blob/projects/network_hygiene/sys/net/iflib.h#L51).
 
-`void (*isc_rxd_refill) (if_shared_ctx_t sctx, uint16_t qsid, uint8_t flid, uint32_t pidx, uint64_t *paddrs, uint16_t count)`
+`void (*isc_rxd_refill) (if_shared_ctx_t sctx, uint16_t qsid, uint8_t flid, uint32_t pidx, uint64_t *paddrs, caddr_t *vaddrs, uint8_t count)`
 
-Install count new buffers with the physical address in _paddrs_ starting at _pidx_ on free list _flid_ on queue set number _qsid_.
+Install _count_, up to 256, new buffers with the physical addresses in _paddrs_ starting at _pidx_ on free list _flid_ on queue set number _qsid_. _vaddrs_ is typically not needed and is provided for devices that put their own metadata in the packet header.
 
 `void (*isc_rxd_flush) (if_shared_ctx_t sctx, uint16_t qsid, uint8_t flid, uint32_t pidx)`
 
