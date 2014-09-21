@@ -24,9 +24,7 @@
 
 `int	ifdi_queues_alloc(if_shared_ctx_t sctx)`
 
-`void ifdi_tx_structures_free(if_shared_ctx_t sctx)`
-
-`void ifdi_rx_structures_free(if_shared_ctx_t sctx)`
+`void ifdi_qset_structures_free(if_shared_ctx_t sctx)`
 
 ###Optional functions:
 
@@ -34,9 +32,9 @@
 
 `int ifdi_resume(if_shared_ctx_t sctx)`
 
-`void ifdi_rx_intr_enable(if_shared_ctx_t sctx, int qid)`
+`void ifdi_rx_intr_enable(if_shared_ctx_t sctx, uint16_t qid)`
 
-`void ifdi_link_intr_enable(if_shared_ctx_t sctx, int qid)`
+`void ifdi_link_intr_enable(if_shared_ctx_t sctx)`
 
 `void ifdi_timer(if_shared_ctx_t sctx)`
 
@@ -46,9 +44,9 @@
 
 `void	ifdi_vlan_unregister(if_shared_ctx_t sctx, uint16_t vtag)`
 
-`int	ifdi_txq_setup(if_shared_ctx_t sctx, int qid)`
+`int	ifdi_txq_setup(if_shared_ctx_t sctx, uint16_t qid)`
 
-`int	ifdi_rxq_setup(if_shared_ctx_t sctx, int qid)`
+`int	ifdi_rxq_setup(if_shared_ctx_t sctx, uint16_t qid)`
 
 `void ifdi_watchdog_reset(if_shared_ctx_t sctx)`
 
