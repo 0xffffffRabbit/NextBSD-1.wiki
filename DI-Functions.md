@@ -1,8 +1,12 @@
 ##Device Independent Functions
 
+`int iflib_device_attach(device_t dev)`
+
+Newbus drivers should use this function in lieu of their own device_attach.
+
 `int iflib_device_detach(device_t dev)`
 
-Drivers should use this function for the parent bus' device_detach.
+Newbus drivers should use this function for the parent bus' device_detach.
 
 `int iflib_device_suspend(device_t dev)`
 
@@ -12,22 +16,13 @@ Drivers should use this function for the parent bus' device_suspend.
 
 Drivers should use this function for the parent bus' device_resume.
 
-`int iflib_register(device_t dev, driver_t *driver, uint8_t addr[ETH_ADDR_LEN])`
+`int iflib_device_register(device_t dev, void *softc, if_shared_ctx_t sctx, if_ctx_t *ctxp)`
 
-Register the driver with iflib, initializing the shared context with the functions from _driver_ 
-and registering the hardware address with the system.
+Non newbus drivers should call register for invoking the attach logic.
 
-`int iflib_queues_alloc(if_shared_ctx_t ctx, uint32_t *sizes, uint8_t nqs)`
+`int iflib_device_deregister(if_ctx_t);`
 
-Allocate _nqs_ hardware queues per qset where the sizes are specified by _sizes_.
-
-`int iflib_qset_structures_setup(if_shared_ctx_t sctx)`
-
-Tell DI layer to set up its transmit and receive structures.
-
-`void iflib_qset_addr_get(if_shared_ctx_t, uint16_t qsidx, caddr_t *vaddrs, uint64_t *paddrs, int count)`
-
-Get the virtual and physical addresses of hardware queues for queue set _qsidx_. 
+Non newbus drivers should call deregister for invoking the detach logic.
 
 `int iflib_irq_alloc(if_shared_ctx_t sctx, if_irq_t irq_info, int rid, driver_filter_t filter, 
 driver_intr_t handler, void *arg, char *name)`
@@ -41,17 +36,9 @@ make use of the DI layer. (in other words it calls the DI layer explicitly)
 Allocate an interrupt of type _type_ \[IFLIB_INTR_TX, IFLIB_INTR_RX, IFLIB_INTR_LINK\] (making transparent use of the DI layer for tx and rx). Note that drivers with dedicated tx interrupts are expected to install
 a filter that simply calculates the number of descriptors that are now available (credits).
 
-`int iflib_legacy_setup(if_shared_ctx_t sctx, driver_filter_t filter, int *rid)`
-
-Tell the DI layer to initialize for legacy (non-MSIX) interrupt handling.
-
 `void iflib_led_create(if_shared_ctx_t sctx)`
 
 Tell iflib to initialize the led device. The led func must be provided by the driver.
-
-`void iflib_init(if_shared_ctx_t sctx)`
-
-Serialized reset of the running driver. 
 
 `void iflib_tx_intr_deferred(if_shared_ctx_t sctx, int txqid)`
 
@@ -74,10 +61,6 @@ Notify the DI layer that the link state has changed.
 `int iflib_tx_cidx_get(if_shared_ctx_t sctx, int idx)`
 
 Returns the current consumer index (next descriptor to be cleaned) of transmit queue _idx_.
-
-`void iflib_tx_credits_update(if_shared_ctx_t sctx, int qid, int credits)`
-
-Notify iflib that _credits_ more descriptors in transmit queue _idx_ are available.
 
 `void iflib_stats_update(if_shared_ctx_t sctx)`
 
