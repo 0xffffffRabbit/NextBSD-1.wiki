@@ -41,17 +41,17 @@ Update the producer pointer on free list _flid_ in queue set number _qid_ to _pi
 	    uint16_t iri_qsidx;		/* qset index */
 	    uint16_t iri_vtag;		/* vlan tag - if flag set */
 	    uint16_t iri_len;		/* packet length */
-	uint16_t iri_next_offset; /* 0 for eop */
-	uint32_t iri_cidx;		/* consumer index of cq */
-	uint32_t iri_flowid;	/* RSS hash for packet */
-	int      iri_flags;		/* mbuf flags for packet */
-	uint32_t iri_csum_flags; /* m_pkthdr csum flags */
-	uint32_t iri_csum_data;	/* m_pkthdr csum data */
-	struct mbuf *iri_m;		/* for driver paths that manage their own rx */
-	struct ifnet *iri_ifp;	/* some drivers >1 interface per softc */
-	uint8_t	 iri_rsstype; /* RSS hash type */
-	uint8_t	 iri_pad;		/* any padding in the received data */
-	int8_t	 iri_qidx;		/* == -1 -> completion queue event
+	    uint16_t iri_next_offset; /* 0 for eop */
+	    uint32_t iri_cidx;		/* consumer index of cq */
+	    uint32_t iri_flowid;	/* RSS hash for packet */
+	    int      iri_flags;		/* mbuf flags for packet */
+	    uint32_t iri_csum_flags; /* m_pkthdr csum flags */
+	    uint32_t iri_csum_data;	/* m_pkthdr csum data */
+	    struct mbuf *iri_m;		/* for driver paths that manage their own rx */
+	    struct ifnet *iri_ifp;	/* some drivers >1 interface per softc */
+	    uint8_t	 iri_rsstype; /* RSS hash type */
+	    uint8_t	 iri_pad;		/* any padding in the received data */
+	    int8_t	 iri_qidx;		/* == -1 -> completion queue event
 							 * >=  0 -> free list id
 							 */
     } *if_rxd_info_t;
