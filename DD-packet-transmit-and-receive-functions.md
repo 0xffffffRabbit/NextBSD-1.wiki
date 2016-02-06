@@ -12,9 +12,9 @@
     } *if_pkt_info_t;
 
 
-`int (*isc_txd_encap) (void *sc, uint16_t qid, if_pkt_info_t pi)`
+`int (*isc_txd_encap) (void *sc, if_pkt_info_t pi)`
 
-Transmit the packet described by _if_pkt_info_t_ _pi_ on queue number _qid_.
+Transmit the packet described by _if_pkt_info_t_ _pi_.
 
 `void (*isc_txd_flush) (void *sc, uint16_t qid, uint32_t _pidx_or_credits_)`
 
@@ -56,7 +56,7 @@ Update the producer pointer on free list _flid_ in queue set number _qid_ to _pi
 							 */
     } *if_rxd_info_t;
 
-`int (*isc_rxd_pkt_get) (void *sc, uint16_t qsid, uint8_t flid, uint32_t cidx, if_rxd_info_t ri)`
+`int (*isc_rxd_pkt_get) (void *sc, if_rxd_info_t ri)`
 
-Return hardware specific information about the buffer at _cidx_ from free list _flid_ in queue set _qsid_ in [_ri_](https://github.com/kmacy/freebsd-net-hyg/blob/projects/network_hygiene/sys/net/iflib.h#L51).
+Return hardware specific information about the buffer referred to by _ri_ in _ri_.
 
