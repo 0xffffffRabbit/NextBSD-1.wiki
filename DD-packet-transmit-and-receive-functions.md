@@ -14,7 +14,7 @@
 
 `int (*isc_txd_encap) (void *sc, uint16_t qid, if_pkt_info_t pi)`
 
-Transmit the packet described by [_pi_](https://github.com/kmacy/freebsd-net-hyg/blob/projects/network_hygiene/sys/net/iflib.h#L62) on queue number _qid_.
+Transmit the packet described by _if_pkt_info_t_ _pi_ on queue number _qid_.
 
 `void (*isc_txd_flush) (void *sc, uint16_t qid, uint32_t _pidx_or_credits_)`
 
