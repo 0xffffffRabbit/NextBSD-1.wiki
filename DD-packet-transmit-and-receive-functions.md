@@ -2,7 +2,7 @@
 
     typedef struct if_pkt_info {
 	    struct mbuf			*ipi_m;		/* tx packet */
-	    bus_dma_segment_t		*ipi_segs;	/* physical addresses */
+	    bus_dma_segment_t	    *ipi_segs;	/* physical addresses */
 	    uint16_t			ipi_qsidx;	/* queue set index */
 	    uint16_t			ipi_nsegs;	/* number of segments */
 	    uint16_t			ipi_ndescs;	/* number of descriptors used by encap */
