@@ -1,14 +1,14 @@
 ##Device Dependent Packet Transmit and Receive Functions
 
     typedef struct if_pkt_info {
-	struct mbuf			*ipi_m;		/* tx packet */
-	bus_dma_segment_t		*ipi_segs;	/* physical addresses */
-	uint16_t			ipi_qsidx;	/* queue set index */
-	uint16_t			ipi_nsegs;	/* number of segments */
-	uint16_t			ipi_ndescs;	/* number of descriptors used by encap */
-	uint16_t			ipi_flags;	/* per-packet flags */
-	uint32_t			ipi_pidx;	/* start pidx for encap */
-	uint32_t			ipi_new_pidx;	/* next available pidx post-encap */
+	    struct mbuf			*ipi_m;		/* tx packet */
+	    bus_dma_segment_t		*ipi_segs;	/* physical addresses */
+	    uint16_t			ipi_qsidx;	/* queue set index */
+	    uint16_t			ipi_nsegs;	/* number of segments */
+	    uint16_t			ipi_ndescs;	/* number of descriptors used by encap */
+	    uint16_t			ipi_flags;	/* per-packet flags */
+	    uint32_t			ipi_pidx;	/* start pidx for encap */
+	    uint32_t			ipi_new_pidx;	/* next available pidx post-encap */
     } *if_pkt_info_t;
 
 
