@@ -38,9 +38,9 @@ Install _count_ new buffers with the physical addresses in _paddrs_ starting at 
 Update the producer pointer on free list _flid_ in queue set number _qid_ to _pidx_ to reflect the presence of new buffers.
 
     typedef struct if_rxd_info {
-	uint16_t iri_qsidx;		/* qset index */
-	uint16_t iri_vtag;		/* vlan tag - if flag set */
-	uint16_t iri_len;		/* packet length */
+	    uint16_t iri_qsidx;		/* qset index */
+	    uint16_t iri_vtag;		/* vlan tag - if flag set */
+	    uint16_t iri_len;		/* packet length */
 	uint16_t iri_next_offset; /* 0 for eop */
 	uint32_t iri_cidx;		/* consumer index of cq */
 	uint32_t iri_flowid;	/* RSS hash for packet */
