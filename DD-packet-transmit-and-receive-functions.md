@@ -22,8 +22,7 @@ Update the hardware producer index or increment the descriptors used to _pidx_or
 
 `int (*isc_txd_credits_update) (void *sc, uint16_t qid, uint32_t credits)`
 
-Optional. For use by hardware that does not have explicit notification of tx completions. Notify iflib
-that _credits_ more descriptors have completed.
+Tell iflib how many credits (descriptors) have become available since the last call.
 
 `int (*isc_rxd_available) (void *sc, uint16_t qsid, uint32_t cidx)`
 
