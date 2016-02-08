@@ -38,15 +38,17 @@ that follows interrupt and queue allocation, queue setup, and interrupt assignme
 Free any resources allocated by the driver in _ifdi_attach_pre_ and _ifdi_attach_post_.
 
 ###Optional
+`void	ifdi_vlan_register(if_ctx_t ctx, uint16_t vtag)`
+
+_ifdi_vlan_register is called by the VLAN config eventhandler. _vtag_ is the new VLAN tag.
+
+`void	ifdi_vlan_unregister(if_ctx_t ctx, uint16_t vtag)`
+
+_ifdi_vlan_register is called by the VLAN unconfig eventhandler. _vtag_ is the VLAN tag.
 
 `int ifdi_suspend(if_ctx_t ctx)`
 
 `int ifdi_resume(if_ctx_t ctx)`
-
-`void	ifdi_vlan_register(if_ctx_t ctx, uint16_t vtag)`
-
-`void	ifdi_vlan_unregister(if_ctx_t ctx, uint16_t vtag)`
-
 
 ##Device configuration
 Status change handlers.
@@ -71,14 +73,25 @@ _ifdi_mtu_set_ should set the interfaces mtu to _mtu_.
 
 `void ifdi_media_status(if_ctx_t ctx, struct ifmediareq *ifr)`
 
+In _ifdi_media_status_ the driver is expected to set the link type and speed in
+ifmr->ifm_active.
 
 `int  ifdi_media_change(if_ctx_t ctx)`
 
-`void ifdi_promisc_set(if_ctx_t ctx, int)`
+_ifdi_media_change_ is called when the user changes speed/duplex using the media/mediaopt 
+option with ifconfig.
+
+`void ifdi_promisc_set(if_ctx_t ctx, int flags)`
+
+_ifdi_promisc_set_ is called when the interface flags are set for the interface. _flags_ contains
+the interfaces' ifnet flags.
 
 `uint64_t ifdi_get_counter(if_ctx_t ctx, ift_counter cnt)`
 
+_ifdi_get_counter_ returns the value for counter _cnt_.
+
 `void ifdi_update_admin_status(if_ctx_t ctx)`
+
 
 ###Optional
 `void ifdi_media_set(if_ctx_t ctx)`
@@ -107,6 +120,6 @@ _ifdi_mtu_set_ should set the interfaces mtu to _mtu_.
 
 `void ifdi_led_func(if_ctx_t ctx, int onoff)`
 
-`int		ifdi_sysctl_int_delay(if_ctx_t ctx, if_int_delay_info_t iidi)`
+`int ifdi_sysctl_int_delay(if_ctx_t ctx, if_int_delay_info_t iidi)`
  
 `int ifdi_i2c_req(if_ctx_t ctx, struct ifi2creq *req)`
