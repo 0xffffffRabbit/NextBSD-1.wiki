@@ -47,7 +47,7 @@ this module depends on pci, ether, and iflib being in the kernel.
     MODULE_DEPEND(portal, ether, 1, 1, 1);
     MODULE_DEPEND(portal, iflib, 1, 1, 1);
 
-Declare youp iflib 'DD' device dependent configuration methods:
+Declare your iflib 'DD' device dependent configuration methods:
 
     static device_method_t portal_if_methods[] = {
         DEVMETHOD(ifdi_attach_pre, portal_if_attach_pre),
