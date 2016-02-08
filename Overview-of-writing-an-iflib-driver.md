@@ -91,18 +91,18 @@ Declare your _if_txrx_ structure which you initialize elsewhere to point to the 
 
 In your equivalent to portal_txrx.c you'll define the txrx functions legacy interrupt handler and initial
 the txrx structure:
-   /* In portal_txrx.c */
 
-   struct if_txrx portal_txrx  = {
-        portal_isc_txd_encap,
-        portal_isc_txd_flush,
-        portal_isc_txd_credits_update,
-        portal_isc_rxd_available,
-        portal_isc_rxd_pkt_get,
-        portal_isc_rxd_refill,
-        portal_isc_rxd_flush,
-        portal_intr
-   };
+    /* In portal_txrx.c */
+    struct if_txrx portal_txrx  = {
+         portal_isc_txd_encap,
+         portal_isc_txd_flush,
+         portal_isc_txd_credits_update,
+         portal_isc_rxd_available,
+         portal_isc_rxd_pkt_get,
+         portal_isc_rxd_refill,
+         portal_isc_rxd_flush,
+         portal_intr
+    };
 
 
 Declare and initialize the iflib shared context. It contains values for options that are constant across
