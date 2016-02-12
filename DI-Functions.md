@@ -24,28 +24,28 @@ Non newbus drivers should call register for invoking the attach logic.
 
 Non newbus drivers should call deregister for invoking the detach logic.
 
-`int iflib_irq_alloc(if_shared_ctx_t sctx, if_irq_t irq_info, int rid, driver_filter_t filter, 
+`int iflib_irq_alloc(if_ctx_t ctx, if_irq_t irq_info, int rid, driver_filter_t filter, void *filter_arg,
 driver_intr_t handler, void *arg, char *name)`
 
 For legacy interrupt use. Allocate an interrupt and install a handler that doesn't transparently 
 make use of the DI layer. (in other words it calls the DI layer explicitly)
 
-`int iflib_irq_alloc_generic(if_shared_ctx_t ctx, if_irq_t irq, int rid,
-	intr_type_t type, driver_filter_t *filter, int qid, char *name)`
+`int iflib_irq_alloc_generic(if_ctx_t ctx, if_irq_t irq, int rid,
+	intr_type_t type, driver_filter_t *filter, void *filter_arg, int qid, char *name)`
 
 Allocate an interrupt of type _type_ \[IFLIB_INTR_TX, IFLIB_INTR_RX, IFLIB_INTR_LINK\] (making transparent use of the DI layer for tx and rx). Note that drivers with dedicated tx interrupts are expected to install
 a filter that simply calculates the number of descriptors that are now available (credits).
 
-`void iflib_led_create(if_shared_ctx_t sctx)`
+`void iflib_led_create(if_ctx_t ctx)`
 
 Tell iflib to initialize the led device. The led func must be provided by the driver.
 
-`void iflib_tx_intr_deferred(if_shared_ctx_t sctx, int txqid)`
+`void iflib_tx_intr_deferred(if_ctx_t ctx, int txqid)`
 
 Free transmitted buffers and transmit any enqueued packets on queue _txqid_.
 Only needed for legacy fast irq handlers.
 
-`void iflib_rx_intr_deferred(if_shared_ctx_t sctx, int rxqid)`
+`void iflib_rx_intr_deferred(if_ctx_t ctx, int rxqid)`
 
 Process received packets and refill receive queue _rxqid_. 
 Only needed for legacy drivers with a single interrupt.
@@ -54,7 +54,7 @@ Only needed for legacy drivers with a single interrupt.
 
 Tell the DI layer to handle a link interrupt.
 
-`void iflib_link_state_change(if_ctx_t sctx, int linkstate)`
+`void iflib_link_state_change(if_ctx_t ctx, int linkstate)`
 
 Notify the DI layer that the link state has changed.
 
