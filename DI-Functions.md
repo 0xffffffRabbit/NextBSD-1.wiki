@@ -20,7 +20,7 @@ Drivers should use this function for the parent bus' device_resume.
 
 Non newbus drivers should call register for invoking the attach logic.
 
-`int iflib_device_deregister(if_ctx_t);`
+`int iflib_device_deregister(if_ctx_t ctx);`
 
 Non newbus drivers should call deregister for invoking the detach logic.
 
