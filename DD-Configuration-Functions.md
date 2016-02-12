@@ -101,9 +101,15 @@ _ifdi_get_counter_ returns the value for counter _cnt_.
 ###Mandatory
 `void ifdi_intr_enable(if_ctx_t ctx)`
 
+Enable all interrupts.
+
 `void ifdi_queue_intr_enable(if_ctx_t ctx, uint16_t qid)`
 
+Enable interrupts on queue _qid_.
+
 `void ifdi_intr_disable(if_ctx_t ctx)`
+
+Disable all interrupts.
 
 ###IOV Support
 
