@@ -103,7 +103,26 @@ _ifdi_get_counter_ returns the value for counter _cnt_.
 
 `void ifdi_queue_intr_enable(if_ctx_t ctx, uint16_t qid)`
 
-`void ifdi_intr_disable(if_ctx_t sctx)`
+`void ifdi_intr_disable(if_ctx_t ctx)`
+
+###IOV Support
+
+`int iov_init(if_ctx_t, uint16_t num_vfs, const nvlist_t *params)`
+
+Initialize _num_vfs_ VFs.
+
+`void iov_uninit(if_ctx_t ctx)`
+
+Tear down the context for all VFs.
+
+
+`void ifdi_vflr_handle(if_ctx_t ctx)`
+
+Handle any VFs that have reset themselves via a Function Level Reset(FLR).
+
+`int ifdi_vf_add(if_ctx_t ctx, uint16_t vfnum, const nvlist_t *params)`
+
+Set parameters in _params_ in VF _vfnum_.
 
 ###Optional
 
