@@ -18,7 +18,11 @@ In its implementation of _ifdi_queues_free_ the driver is expected to free its s
 ###Optional
 `int	ifdi_txq_setup(if_ctx_t ctx, uint16_t qid)`
 
+Optional function to run for each transmit queue when iflib is initializing queues.
+
 `int	ifdi_rxq_setup(if_ctx_t ctx, uint16_t qid)`
+
+Optional function to run for each receive queue when iflib is initializing queues.
 
 ##Device setup and teardown 
 ###Mandatory
@@ -121,7 +125,6 @@ Initialize _num_vfs_ VFs.
 
 Tear down the context for all VFs.
 
-
 `void ifdi_vflr_handle(if_ctx_t ctx)`
 
 Handle any VFs that have reset themselves via a Function Level Reset(FLR).
@@ -138,8 +141,11 @@ Set parameters in _params_ in VF _vfnum_.
 ###Optional
 `void ifdi_timer(if_ctx_t ctx)`
 
+Optional timer routine that will be run every 500ms.
+
 `void ifdi_watchdog_reset(if_ctx_t ctx)`
 
+Optional function to run when a transmit queue is hung.
 
 ##Other functions
 
