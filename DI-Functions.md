@@ -50,21 +50,15 @@ Only needed for legacy fast irq handlers.
 Process received packets and refill receive queue _rxqid_. 
 Only needed for legacy drivers with a single interrupt.
 
-`void iflib_link_intr_deferred(if_shared_ctx_t sctx)`
+`void iflib_link_intr_deferred(if_ctx_t ctx)`
 
 Tell the DI layer to handle a link interrupt.
 
-`void iflib_link_state_change(if_shared_ctx_t sctx, uint64_t baudrate, int linkstate)`
+`void iflib_link_state_change(if_ctx_t sctx, int linkstate)`
 
 Notify the DI layer that the link state has changed.
 
-`int iflib_tx_cidx_get(if_shared_ctx_t sctx, int idx)`
+`void iflib_led_create(if_ctx_t ctx)`
 
-Returns the current consumer index (next descriptor to be cleaned) of transmit queue _idx_.
-
-`void iflib_stats_update(if_shared_ctx_t sctx)`
-
-Update the system's statistics across all transmit and receive queues.
-
-`void iflib_add_int_delay_sysctl(if_shared_ctx_t sctx, const char *, const char *,
+`void iflib_add_int_delay_sysctl(if_ctx_t ctx, const char *, const char *,
 			if_int_delay_info_t, int, int)`
