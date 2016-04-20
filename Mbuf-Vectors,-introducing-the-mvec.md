@@ -71,5 +71,18 @@ The offsets are in increments of 8 bytes.
 The TOC points to each of the possible fields: 
 * _mt_mh_ points to the mvec_hdr at the start of the vector.
 * _mt_iref_ is an array of cluster refence counts. _mt_iref[0]_ is the reference count of the mvec itself. It is decremented each time an individual cluster's reference count goes to zero.
+* _mt_cl_ points to an array of struct m_clref used to manage cluster references.
 * _mt_mdata_ points to an array of struct *mbuf.
+* _mt_mflags_ points to an array of mbuf flags.
+* _mt_dataptr_ points to an array of data pointers. Not currently used, but it is intended for fast, efficient support of software segmentation offload for fast UDP segmentation or NICs that do not support TSO. The data pointer would point to a contiguous page that would hold copies of the packet headers.
+* _mt_segs_ points to an array of offset / length pairs.
+* _mt_segmap_ points to an array of segment map entries:
+
+
+          typedef struct m_segmap_ent {
+                  uint16_t mse_type  : 3,
+                           mse_eop : 1,
+                           mse_index : 12;
+          } *m_segmap_ent_t;
+
 
