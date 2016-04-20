@@ -76,13 +76,17 @@ The TOC points to each of the possible fields:
 * _mt_mflags_ points to an array of mbuf flags.
 * _mt_dataptr_ points to an array of data pointers. Not currently used, but it is intended for fast, efficient support of software segmentation offload for fast UDP segmentation or NICs that do not support TSO. The data pointer would point to a contiguous page that would hold copies of the packet headers.
 * _mt_segs_ points to an array of offset / length pairs.
-* _mt_segmap_ points to an array of segment map entries:
+* _mt_segmap_ points to an array of segment map entries. The index in the array corresponds to the place of that segment in the packet. The fields are as follows:
 
 
-          typedef struct m_segmap_ent {
+        typedef struct m_segmap_ent {
                   uint16_t mse_type  : 3,
                            mse_eop : 1,
                            mse_index : 12;
-          } *m_segmap_ent_t;
+        } *m_segmap_ent_t;
+
+  * _mse_type_: one of _MVEC_TYPE_EMPTY_, _MVEC_TYPE_CLUSTER_, _MVEC_TYPE_MBUF_, and _MVEC_TYPE_DATA_.
+  * _mse_eop_: End Of Packet. Applicable only to SW segmentation offload.
+  * _mse_index_: The index in to the array of the corresponding type.
 
 
