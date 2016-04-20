@@ -39,10 +39,12 @@ The mvec header is placed at the beginning of the mbuf data area and provides al
 	  /* offset value should be ignored if count is zero */
 	  uint8_t	mh_ncl; 		/* number of distinct clusters */
 	  uint8_t mh_ncliref;		/* number of clusters with internal references*/
-	  uint8_t	mh_nmdata;	/* number of data segments (mbufs) */
-	  uint8_t	mh_mdata_off;	/* offset of mbuf pointer array - followed by flags/type array */
+	  uint8_t	mh_nmdata;      /* number of data segments (mbufs) */
+	  uint8_t	mh_mdata_off;	/* offset of mbuf pointer array 
+                                 * - followed by flags/type array 
+                                 */
 	  uint8_t mh_ndataptr;		/* number of data pointers (malloc) */
-	  uint8_t	mh_nsegs;	/* number of total segments */
+	  uint8_t	mh_nsegs;       /* number of total segments */
 
 	  uint16_t mh_cl_off;		/* offset of m_cl array */
 
