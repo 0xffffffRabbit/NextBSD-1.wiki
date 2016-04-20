@@ -100,3 +100,4 @@ The TOC points to each of the possible fields:
 
 [_bus_dmamap_load_mvec_sg](https://github.com/NextBSD/NextBSD/blob/HEAD_MERGE/iflib-mvec/sys/kern/subr_bus_dma.c#L138)
 
+[mvec_copy](https://github.com/NextBSD/NextBSD/blob/HEAD_MERGE/iflib-mvec/sys/kern/uipc_mvec.c#L895)
