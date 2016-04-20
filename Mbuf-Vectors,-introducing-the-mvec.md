@@ -1,0 +1,73 @@
+The mbuf vector is a new data structure that maximizes the density of references to segments by not storing fields of a given type at fixed offsets. Offsets are calculated at runtime in an mvec_toc when field accesses are done.
+
+
+    #include <sys/mvec.h>
+
+    struct mbuf *mvec_deserialize(struct mbuf *m, caddr_t scratch, int scratch_size)
+  
+Convert an mbuf chain to an mvec using roughly 32 bytes of scratch per element in the chain to avoid touching the elements in the chain more than once.
+
+    struct mbuf *mvec_serialize(struct mbuf *);
+
+Convert a chain of one or more mvecs to a legacy mbuf chain.
+
+    struct mbuf *mvec_alloc(int how, int flags, int size);
+
+Allocate an mbuf vector with capacity of _size_ using 4k/2k clusters.
+
+    void mvec_unpack(struct mbuf *m, mvec_toc_t toc);
+
+Populate the mbuf vector TOC (table of contents) with pointers to fields in the mbuf vector. 
+
+    caddr_t mvec_datap(struct mvec_toc *toc, int off, int *avail);
+
+Return a pointer to offset _off_ within an mbuf vector. The pointer _*avail_ contains the number of virtually contiguous bytes remaining at that address.
+
+    caddr_t mvec_datap_idx(struct mvec_toc *toc, int idx, int off, int *avail);
+
+Return a pointer to offset _off_ of the segment corresponding to _idx_ in an mbuf vector. The pointer _*avail_ contains the number of virtually contiguous bytes remaining at that address. This is currently the best way of iterating through all the segments in an mbuf vector.
+
+    struct mbuf *mvec_defrag(struct mbuf *m, int how)
+
+Allocate an mvec populated with the minimum number of 4k/2k clusters and then copy the contents of _m_ to it.
+
+
+
+The mvec header is placed at the beginning of the mbuf data area and provides all the information needed for mvec_unpack to calculate the offsets of all the fields.
+
+    typedef struct mvec_hdr {
+	/* offset value should be ignored if count is zero */
+	uint8_t	mh_ncl; 		/* number of distinct clusters */
+	uint8_t mh_ncliref;		/* number of clusters with internal references*/
+	uint8_t	mh_nmdata;		/* number of data segments (mbufs) */
+	uint8_t	mh_mdata_off;		/* offset of mbuf pointer array - followed by flags/type array */
+	uint8_t mh_ndataptr;		/* number of data pointers (malloc) */
+	uint8_t	mh_nsegs;		/* number of total segments */
+
+	uint16_t mh_cl_off;		/* offset of m_cl array */
+
+	uint16_t mh_segoff;		/* offset of m_seg array - followed by type/index array */
+	uint16_t mh_mvec_size;		/* size of the mvec cluster */
+
+	uint32_t mh_pad[MV_PAD];
+
+	void	(*mh_ext_free)	/* free routine if not the usual */
+			(struct mbuf *, void *, void *);
+    } *mvec_hdr_t;
+
+
+The offsets are in increments of 8 bytes.
+
+
+    typedef struct mvec_toc {
+	mvec_hdr_t mt_mh;
+	uint32_t *mt_iref;
+	m_clref_t mt_cl;
+	caddr_t *mt_mdata;
+	m_meta_t mt_mflags;
+	caddr_t *mt_dataptr;
+	m_seg_t mt_segs;
+	m_segmap_ent_t mt_segmap;
+    } *mvec_toc_t;
+    
+The TOC points to each of the possible fields.
