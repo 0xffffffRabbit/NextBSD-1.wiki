@@ -68,4 +68,8 @@ The offsets are in increments of 8 bytes.
 	  m_segmap_ent_t mt_segmap;
     } *mvec_toc_t;
     
-The TOC points to each of the possible fields.
+The TOC points to each of the possible fields: 
+* _mt_mh_ points to the mvec_hdr at the start of the vector.
+* _mt_iref_ is an array of cluster refence counts. _mt_iref[0]_ is the reference count of the mvec itself. It is decremented each time an individual cluster's reference count goes to zero.
+* _mt_mdata_ points to an array of struct *mbuf.
+
